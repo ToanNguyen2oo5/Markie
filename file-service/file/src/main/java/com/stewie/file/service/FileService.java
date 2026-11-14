@@ -66,7 +66,7 @@ public class FileService {
 
         fileMgmt = fileMgmtRepository.save(fileMgmt);
         return FileResponse.builder()
-                .originalName(file.getOriginalFilename() != null ? file.getOriginalFilename() : fileInfo.getName())
+                .originalName(fileInfo.getName())
                 .ownerId(userId)
                 .url(fileInfo.getUrl())
                 .contentType(fileInfo.getContentType())
@@ -349,7 +349,7 @@ public class FileService {
 
         fileMgmt = fileMgmtRepository.save(fileMgmt);
         return FileResponse.builder()
-                .originalName(originalFilename != null ? originalFilename : fileInfo.getName())
+                .originalName(fileInfo.getName())
                 .ownerId(userId)
                 .url(fileInfo.getUrl())
                 .contentType(contentType)

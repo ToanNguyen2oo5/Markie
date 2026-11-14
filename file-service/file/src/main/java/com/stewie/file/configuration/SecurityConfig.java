@@ -16,7 +16,8 @@ import org.springframework.security.web.SecurityFilterChain;
 public class SecurityConfig {
     private static final String[] PUBLIC_ENDPOINTS = {
             "/media/download/**",
-            "/internal/post-attachments/**"
+            "/internal/post-attachments/**",
+            "/post-media/*"
     };
 
     @Bean
@@ -30,6 +31,7 @@ public class SecurityConfig {
     public SecurityFilterChain filterChain(HttpSecurity httpSecurity) throws Exception {
         httpSecurity.authorizeHttpRequests(request -> request
                 .requestMatchers(HttpMethod.GET, "/media/download/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/post-media/*").permitAll()
                 .requestMatchers("/internal/post-attachments/**").permitAll()
                 .anyRequest().authenticated());
 

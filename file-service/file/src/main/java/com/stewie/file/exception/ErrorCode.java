@@ -21,8 +21,16 @@ public enum ErrorCode {
     FILE_EMPTY(1016, "File cannot be empty", HttpStatus.BAD_REQUEST),
     FILE_CLAIM_FAILED(1017, "Unable to claim file attachments", HttpStatus.CONFLICT),
     FILE_ACCESS_DENIED(1018, "Access denied to requested file", HttpStatus.FORBIDDEN),
-    TOTAL_SIZE_EXCEEDED(1019, "Total file size exceeds maximum limit of 50MB", HttpStatus.BAD_REQUEST),
-    TOO_MANY_FILES(1020, "Cannot attach more than 10 files per post", HttpStatus.BAD_REQUEST);
+    TOTAL_SIZE_EXCEEDED(1027, "Total file size exceeds maximum limit of 50MB", HttpStatus.BAD_REQUEST),
+    TOO_MANY_FILES(1028, "Cannot attach more than 10 files per post", HttpStatus.BAD_REQUEST),
+    POST_IMAGE_REQUIRED(1019, "Image required", HttpStatus.BAD_REQUEST),
+    POST_IMAGE_TOO_LARGE(1020, "Image exceeds 5 MiB", HttpStatus.PAYLOAD_TOO_LARGE),
+    POST_IMAGE_INVALID(1021, "Invalid static JPEG/PNG image", HttpStatus.BAD_REQUEST),
+    POST_IMAGE_DIMENSIONS_EXCEEDED(1022, "Image dimensions exceeded", HttpStatus.BAD_REQUEST),
+    POST_IMAGE_COUNT_EXCEEDED(1023, "Only one image allowed", HttpStatus.BAD_REQUEST),
+    POST_MEDIA_STORAGE_UNAVAILABLE(1024, "Post media unavailable", HttpStatus.SERVICE_UNAVAILABLE),
+    POST_MEDIA_FORBIDDEN(1025, "Forbidden", HttpStatus.FORBIDDEN),
+    POST_MEDIA_NOT_FOUND(1026, "Image not found", HttpStatus.NOT_FOUND);
 
 
     ErrorCode(int code, String message, HttpStatusCode statusCode) {

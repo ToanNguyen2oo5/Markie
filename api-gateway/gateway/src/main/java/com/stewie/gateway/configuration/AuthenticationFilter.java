@@ -75,6 +75,8 @@ public class AuthenticationFilter implements GlobalFilter, Ordered {
     }
 
     private boolean isPublicEndpoint(ServerHttpRequest request) {
+        if (request.getMethod() == org.springframework.http.HttpMethod.GET
+                && request.getURI().getPath().matches("/file/post-media/[^/]+")) return true;
         return Arrays.stream(PUBLIC_ENDPOINTS)
                 .anyMatch(s -> request.getURI().getPath().matches(s));
     }

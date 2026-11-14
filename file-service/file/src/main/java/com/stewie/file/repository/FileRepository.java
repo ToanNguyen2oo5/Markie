@@ -81,12 +81,20 @@ public class FileRepository {
     public void deleteFile(String fileName) throws IOException {
         Path folder = Paths.get(storageDir);
         Path filePath = folder.resolve(fileName).normalize().toAbsolutePath();
+        requireGenericPath(filePath);
         Files.deleteIfExists(filePath);
     }
 
     public Resource read(FileMgmt fileMgmt) throws IOException {
-        Path path = Path.of(fileMgmt.getPath());
+        Path path = Path.of(fileMgmt.getPath()).toAbsolutePath().normalize();
+        requireGenericPath(path);
         return new org.springframework.core.io.UrlResource(path.toUri());
+    }
+
+    private void requireGenericPath(Path path) throws IOException {
+        Path root = Paths.get(storageDir).toAbsolutePath().normalize();
+        if (!root.equals(path.getParent()) || Files.isSymbolicLink(path)
+                || !root.toRealPath().equals(root)) throw new IOException("Invalid generic storage path");
     }
 
 }

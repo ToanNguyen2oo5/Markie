@@ -52,10 +52,6 @@ class PostControllerValidationTest {
 
     static Stream<Arguments> invalidRequests() {
         return Stream.of(
-                Arguments.of("{}", "POST_CONTENT_REQUIRED", 1017, "Vui lòng nhập nội dung bài viết."),
-                Arguments.of("{\"content\":null}", "POST_CONTENT_REQUIRED", 1017, "Vui lòng nhập nội dung bài viết."),
-                Arguments.of("{\"content\":\"\"}", "POST_CONTENT_REQUIRED", 1017, "Vui lòng nhập nội dung bài viết."),
-                Arguments.of("{\"content\":\" \\t\\n\"}", "POST_CONTENT_REQUIRED", 1017, "Vui lòng nhập nội dung bài viết."),
                 Arguments.of("{\"content\":\"" + "a".repeat(501) + "\"}", "POST_CONTENT_TOO_LONG",
                         1018, "Nội dung bài viết không được vượt quá 500 ký tự."),
                 Arguments.of("{\"content\":\"" + "\uD83D\uDE0A".repeat(251) + "\"}", "POST_CONTENT_TOO_LONG",

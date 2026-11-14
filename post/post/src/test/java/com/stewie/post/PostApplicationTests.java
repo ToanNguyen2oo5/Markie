@@ -25,7 +25,8 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 @SpringBootTest(properties = {
         "app.moderation.api-key=context-test-fake-key",
-        "app.moderation.base-url=http://127.0.0.1:1"
+        "app.moderation.base-url=http://127.0.0.1:1",
+        "app.post-media.internal-secret=context-test-fake-secret"
 })
 class PostApplicationTests {
 

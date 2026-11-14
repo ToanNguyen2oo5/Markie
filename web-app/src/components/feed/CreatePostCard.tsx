@@ -29,9 +29,9 @@ const postErrorMessages: Record<number, string> = {
   1016: 'Chưa thể kiểm duyệt bài viết. Vui lòng thử lại sau.',
   1017: 'Vui lòng nhập nội dung bài viết.',
   1018: 'Nội dung bài viết không được vượt quá 500 ký tự.',
-  1019: 'Bài viết cần có nội dung hoặc ít nhất một tệp đính kèm.',
-  1020: 'Không thể đính kèm tệp vào bài viết. Vui lòng thử lại.',
-  1021: 'Chỉ được đính kèm tối đa 10 tệp cho mỗi bài viết.',
+  1025: 'Bài viết cần có nội dung hoặc ít nhất một tệp đính kèm.',
+  1026: 'Không thể đính kèm tệp vào bài viết. Vui lòng thử lại.',
+  1027: 'Chỉ được đính kèm tối đa 10 tệp cho mỗi bài viết.',
 };
 interface AttachmentItem {
   localId: string;

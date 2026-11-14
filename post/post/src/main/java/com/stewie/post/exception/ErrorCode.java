@@ -27,12 +27,22 @@ public enum ErrorCode {
     POST_CONTENT_REQUIRED(1017, "Vui lòng nhập nội dung bài viết.", HttpStatus.BAD_REQUEST),
     POST_CONTENT_TOO_LONG(
             1018, "Nội dung bài viết không được vượt quá 500 ký tự.", HttpStatus.BAD_REQUEST),
-    INVALID_POST_CONTENT(1019, "Post must have content or at least one file", HttpStatus.BAD_REQUEST),
-    FILE_ATTACHMENT_FAILED(1020, "Failed to attach files to post", HttpStatus.BAD_REQUEST),
-    TOO_MANY_FILES(1021, "Cannot attach more than 10 files per post", HttpStatus.BAD_REQUEST),
-    REQUEST_CONFLICT(1022, "Request conflict with existing clientRequestId", HttpStatus.CONFLICT),
-    INVALID_COMMENT_CONTENT(1023, "Comment must be between 1 and 2000 characters", HttpStatus.BAD_REQUEST),
-    INVALID_PARENT_COMMENT(1024, "Parent comment is invalid", HttpStatus.BAD_REQUEST);
+    POST_IMAGE_REQUIRED(1019, "Vui lòng chọn một ảnh.", HttpStatus.BAD_REQUEST),
+    POST_IMAGE_TOO_LARGE(1020, "Ảnh không được vượt quá 5 MiB.", HttpStatus.PAYLOAD_TOO_LARGE),
+    POST_IMAGE_INVALID(
+            1021, "Ảnh không hợp lệ. Chỉ hỗ trợ ảnh JPEG hoặc PNG tĩnh.", HttpStatus.BAD_REQUEST),
+    POST_IMAGE_DIMENSIONS_EXCEEDED(
+            1022, "Kích thước ảnh vượt giới hạn cho phép.", HttpStatus.BAD_REQUEST),
+    POST_IMAGE_COUNT_EXCEEDED(
+            1023, "Mỗi bài viết chỉ được đính kèm một ảnh.", HttpStatus.BAD_REQUEST),
+    POST_MEDIA_STORAGE_UNAVAILABLE(
+            1024, "Chưa thể lưu ảnh. Vui lòng thử lại sau.", HttpStatus.SERVICE_UNAVAILABLE),
+    INVALID_POST_CONTENT(1025, "Post must have content or at least one file", HttpStatus.BAD_REQUEST),
+    FILE_ATTACHMENT_FAILED(1026, "Failed to attach files to post", HttpStatus.BAD_REQUEST),
+    TOO_MANY_FILES(1027, "Cannot attach more than 10 files per post", HttpStatus.BAD_REQUEST),
+    REQUEST_CONFLICT(1028, "Request conflict with existing clientRequestId", HttpStatus.CONFLICT),
+    INVALID_COMMENT_CONTENT(1029, "Comment must be between 1 and 2000 characters", HttpStatus.BAD_REQUEST),
+    INVALID_PARENT_COMMENT(1030, "Parent comment is invalid", HttpStatus.BAD_REQUEST);
 
     ErrorCode(int code, String message, HttpStatusCode statusCode) {
         this.code = code;

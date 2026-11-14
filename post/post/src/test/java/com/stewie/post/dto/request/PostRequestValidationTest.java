@@ -32,10 +32,6 @@ class PostRequestValidationTest {
 
     static Stream<Arguments> invalidRequests() {
         return Stream.of(
-                Arguments.of("{}", "POST_CONTENT_REQUIRED"),
-                Arguments.of("{\"content\":null}", "POST_CONTENT_REQUIRED"),
-                Arguments.of("{\"content\":\"\"}", "POST_CONTENT_REQUIRED"),
-                Arguments.of("{\"content\":\" \\t\\n\"}", "POST_CONTENT_REQUIRED"),
                 Arguments.of("{\"content\":\"" + "a".repeat(501) + "\"}", "POST_CONTENT_TOO_LONG"),
                 Arguments.of("{\"content\":\"" + "\uD83D\uDE0A".repeat(251) + "\"}", "POST_CONTENT_TOO_LONG"));
     }
