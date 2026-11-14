@@ -26,7 +26,13 @@ public enum ErrorCode {
             1016, "Chưa thể kiểm duyệt bài viết. Vui lòng thử lại sau.", HttpStatus.SERVICE_UNAVAILABLE),
     POST_CONTENT_REQUIRED(1017, "Vui lòng nhập nội dung bài viết.", HttpStatus.BAD_REQUEST),
     POST_CONTENT_TOO_LONG(
-            1018, "Nội dung bài viết không được vượt quá 500 ký tự.", HttpStatus.BAD_REQUEST);
+            1018, "Nội dung bài viết không được vượt quá 500 ký tự.", HttpStatus.BAD_REQUEST),
+    INVALID_POST_CONTENT(1019, "Post must have content or at least one file", HttpStatus.BAD_REQUEST),
+    FILE_ATTACHMENT_FAILED(1020, "Failed to attach files to post", HttpStatus.BAD_REQUEST),
+    TOO_MANY_FILES(1021, "Cannot attach more than 10 files per post", HttpStatus.BAD_REQUEST),
+    REQUEST_CONFLICT(1022, "Request conflict with existing clientRequestId", HttpStatus.CONFLICT),
+    INVALID_COMMENT_CONTENT(1023, "Comment must be between 1 and 2000 characters", HttpStatus.BAD_REQUEST),
+    INVALID_PARENT_COMMENT(1024, "Parent comment is invalid", HttpStatus.BAD_REQUEST);
 
     ErrorCode(int code, String message, HttpStatusCode statusCode) {
         this.code = code;

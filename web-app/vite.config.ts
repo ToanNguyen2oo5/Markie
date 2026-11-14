@@ -20,11 +20,23 @@ export default defineConfig({
         target: 'http://localhost:8888',
         changeOrigin: true,
       },
+      '/profile/social': {
+        target: 'http://localhost:8888',
+        changeOrigin: true,
+      },
       '/post': {
         target: 'http://localhost:8888',
         changeOrigin: true,
       },
       '/search': {
+        target: 'http://localhost:8888',
+        changeOrigin: true,
+      },
+      '/chat': {
+        target: 'http://localhost:8888',
+        changeOrigin: true,
+      },
+      '/file': {
         target: 'http://localhost:8888',
         changeOrigin: true,
       }

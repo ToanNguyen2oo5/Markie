@@ -8,6 +8,8 @@ import lombok.experimental.FieldDefaults;
 
 import java.time.Instant;
 
+import java.util.List;
+
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -15,11 +17,10 @@ import java.time.Instant;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class PostRequest {
 
-    @NotBlank(message = "POST_CONTENT_REQUIRED")
     @Size(max = 500, message = "POST_CONTENT_TOO_LONG")
     String content;
-
+    List<String> fileIds;
+    String clientRequestId;
+    @Builder.Default
     PostStats stats = new PostStats();
-
-
 }

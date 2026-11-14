@@ -8,6 +8,7 @@ import com.mongodb.MongoClientSettings;
 import com.mongodb.ConnectionString;
 import com.mongodb.client.MongoClients;
 import com.stewie.post.entity.Like;
+import com.stewie.post.entity.LikeTargetType;
 import org.bson.Document;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -57,17 +58,13 @@ class PostApplicationTests {
     }
 
     @Test
-    void postLikeIndexCoexistsWithTargetLikesAndStillRejectsDuplicatePostLikes() {
+    void targetLikeIndexRejectsDuplicateLikes() {
         var index = mongo.getCollection("likes").listIndexes().into(new ArrayList<>())
-                .stream().filter(i -> "uniq_post_user_like".equals(i.getString("name"))).findFirst().orElseThrow();
+                .stream().filter(i -> "uniq_target_user_like".equals(i.getString("name"))).findFirst().orElseThrow();
         assertThat(index.getBoolean("unique")).isTrue();
-        assertThat(index.get("partialFilterExpression", Document.class))
-                .isEqualTo(new Document("post_id", new Document("$exists", true)));
-        assertThat(mongo.getCollection("likes").countDocuments(new Document("post_id", new Document("$exists", false))))
-                .isEqualTo(2);
-        mongo.insert(Like.builder().postId("synthetic-post-one").userId("synthetic-user").build());
-        mongo.insert(Like.builder().postId("synthetic-post-two").userId("synthetic-user").build());
-        assertThatThrownBy(() -> mongo.insert(Like.builder().postId("synthetic-post-one").userId("synthetic-user").build()))
+        mongo.insert(Like.builder().targetType(LikeTargetType.POST).targetId("synthetic-post-one").userId("synthetic-user").build());
+        mongo.insert(Like.builder().targetType(LikeTargetType.POST).targetId("synthetic-post-two").userId("synthetic-user").build());
+        assertThatThrownBy(() -> mongo.insert(Like.builder().targetType(LikeTargetType.POST).targetId("synthetic-post-one").userId("synthetic-user").build()))
                 .isInstanceOf(DuplicateKeyException.class);
     }
 
